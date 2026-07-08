@@ -330,7 +330,7 @@ size_t cluster::EndPointAlg::EndPoint(const art::PtrVector<recob::Cluster>& clus
               // Note that there are 1/0.0743=13.46 time samples per 4.0 mm (wire pitch in ArgoNeuT),
               // assuming a 1.5 mm/us drift velocity for a 500 V/cm E-field
 
-              double drifttick = det_prop.DriftVelocity(det_prop.Efield(), det_prop.Temperature());
+              double drifttick = det_prop.DriftVelocity(det_prop.PerPlaneEfield(), det_prop.Temperature());
               drifttick *= sampling_rate(clock_data) * 1.e-3;
               double wirepitch = plane.WirePitch();
               double corrfactor = drifttick / wirepitch;

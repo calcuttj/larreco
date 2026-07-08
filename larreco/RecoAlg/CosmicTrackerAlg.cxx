@@ -314,7 +314,7 @@ namespace trkf {
       }
 
       double timetick = sampling_rate(clockData) * 1e-3; // time sample in us
-      double Efield_drift = detProp.Efield(0);    // Electric Field in the drift region in kV/cm
+      double Efield_drift = detProp.PerPlaneEfield(0);    // Electric Field in the drift region in kV/cm
       double Temperature = detProp.Temperature(); // LAr Temperature in K
 
       double driftvelocity = detProp.DriftVelocity(
@@ -431,7 +431,7 @@ namespace trkf {
     larprop = lar::providerFrom<detinfo::LArPropertiesService>();
 
     double timetick = sampling_rate(clockData) * 1e-3; // time sample in us
-    double Efield_drift = detProp.Efield(0);    // Electric Field in the drift region in kV/cm
+    double Efield_drift = detProp.PerPlaneEfield(0);    // Electric Field in the drift region in kV/cm
     double Temperature = detProp.Temperature(); // LAr Temperature in K
     double driftvelocity =
       detProp.DriftVelocity(Efield_drift, Temperature); //drift velocity in the drift region (cm/us)

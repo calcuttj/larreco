@@ -80,7 +80,7 @@ cluster::DBCluster3D::DBCluster3D(fhicl::ParameterSet const& p)
   auto const det_prop =
     art::ServiceHandle<detinfo::DetectorPropertiesService const>()->DataForJob(clock_data);
 
-  tickToDist = det_prop.DriftVelocity(det_prop.Efield(), det_prop.Temperature());
+  tickToDist = det_prop.DriftVelocity(det_prop.PerPlaneEfield(), det_prop.Temperature());
   tickToDist *= 1.e-3 * sampling_rate(clock_data); // 1e-3 is conversion of 1/us to 1/ns
   fMinHitDis *= fMinHitDis;
 }

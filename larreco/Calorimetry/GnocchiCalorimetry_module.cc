@@ -679,7 +679,7 @@ double calo::GnocchiCalorimetry::GetEfield(const detinfo::DetectorPropertiesData
 {
   auto const* sce = lar::providerFrom<spacecharge::SpaceChargeService>();
 
-  double EField = dprop.Efield();
+  double EField = dprop.PerPlaneEfield();
   if (sce->EnableSimEfieldSCE() && fConfig.FieldDistortionEfield()) {
     // Gets relative E field Distortions
     geo::Vector_t EFieldOffsets = sce->GetEfieldOffsets(GetLocation(track, hit, meta));

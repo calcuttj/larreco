@@ -107,7 +107,7 @@ namespace hit {
     // art::ServiceHandle<mag::MagneticField const> MagField;
     art::ServiceHandle<mag::MagneticFieldService const> MagFieldHandle;
     auto const* MagField = MagFieldHandle->provider();
-    double Efield = detProp.Efield();
+    double Efield = detProp.PerPlaneEfield();
     double Temperature = detProp.Temperature();
     double DriftVelocity = detProp.DriftVelocity(Efield, Temperature) / 1000.;
 

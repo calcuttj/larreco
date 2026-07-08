@@ -205,7 +205,7 @@ namespace hit {
     int count = 0;
 
     double time_tick = sampling_rate(clock_data) / 1000.;
-    double drift_velocity = det_prop.DriftVelocity(det_prop.Efield(), det_prop.Temperature());
+    double drift_velocity = det_prop.DriftVelocity(det_prop.PerPlaneEfield(), det_prop.Temperature());
 
     for (size_t nh = 0; nh < hitHandle->size(); nh++) {
       // === Finding Channel associated with the hit ===

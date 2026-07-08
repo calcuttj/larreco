@@ -394,7 +394,7 @@ namespace shower {
   {
     double wirePitch =
       art::ServiceHandle<geo::WireReadout>()->Get().Plane(hit->WireID()).WirePitch();
-    double tickToDist = detProp.DriftVelocity(detProp.Efield(), detProp.Temperature());
+    double tickToDist = detProp.DriftVelocity(detProp.PerPlaneEfield(), detProp.Temperature());
     tickToDist *= 1.e-3 * sampling_rate(clockData); // 1e-3 is conversion of 1/us to 1/ns
     double UnitsPerTick = tickToDist / wirePitch;
 

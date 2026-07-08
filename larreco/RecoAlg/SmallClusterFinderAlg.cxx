@@ -71,7 +71,7 @@ void cluster::SmallClusterFinderAlg::FindSmallClusters(
   std::vector<art::Ptr<recob::Hit>> allHits)
 {
   ///These lines determine the conversion factors to take wires and times to CMs
-  fDriftVelocity = detProp.DriftVelocity(detProp.Efield(), detProp.Temperature());
+  fDriftVelocity = detProp.DriftVelocity(detProp.PerPlaneEfield(), detProp.Temperature());
   fWirePitch = wireReadoutGeom->Plane({0, 0, 0}).WirePitch();
   fTimeTick = sampling_rate(clockData) / 1000.;
   fWiretoCm = fWirePitch;

@@ -297,7 +297,7 @@ namespace vertex {
     // Calculating the Timetick to CM conversion
     float TimeTick =
       sampling_rate(clock_data) / 1000.; //<---To get units of microsecond...not nanosec
-    float DriftVelocity = det_prop.DriftVelocity(det_prop.Efield(), det_prop.Temperature());
+    float DriftVelocity = det_prop.DriftVelocity(det_prop.PerPlaneEfield(), det_prop.Temperature());
     float TimetoCm = TimeTick * DriftVelocity;
 
     // Looping over MC information

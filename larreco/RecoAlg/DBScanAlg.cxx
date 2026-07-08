@@ -310,7 +310,7 @@ void cluster::DBScanAlg::InitScan(const detinfo::DetectorClocksData& clockData,
     int dims = 3; //our point is defined by 3 elements:wire#,center of the hit, and the hit width
     std::vector<double> p(dims);
 
-    double tickToDist = detProp.DriftVelocity(detProp.Efield(), detProp.Temperature());
+    double tickToDist = detProp.DriftVelocity(detProp.PerPlaneEfield(), detProp.Temperature());
     tickToDist *= 1.e-3 * sampling_rate(clockData); // 1e-3 is conversion of 1/us to 1/ns
     if (!wireids.size())
       p[0] = (allhits[j]->WireID().Wire) * fWirePitch[allhits[j]->WireID().Plane];

@@ -69,7 +69,7 @@ namespace calo {
                     hit.PeakTime(),
                     hit.WireID().Plane,
                     T0,
-                    det_prop.Efield());
+                    det_prop.PerPlaneEfield());
   }
 
   // ----------------------------------------------------------------------------------//
@@ -82,7 +82,7 @@ namespace calo {
   {
     double const fADCtoEl = fCalAmpConstants[plane];
     double const dQdx_e = dQdx / fADCtoEl; // Conversion from ADC/cm to e/cm
-    return dEdx_from_dQdx_e(clock_data, det_prop, dQdx_e, time, T0, det_prop.Efield());
+    return dEdx_from_dQdx_e(clock_data, det_prop, dQdx_e, time, T0, det_prop.PerPlaneEfield());
   }
 
   //------------------------------------------------------------------------------------//
@@ -136,7 +136,7 @@ namespace calo {
                      hit.PeakTime(),
                      hit.WireID().Plane,
                      T0,
-                     det_prop.Efield());
+                     det_prop.PerPlaneEfield());
   }
 
   // ----------------------------------------------------------------------------------//
@@ -149,7 +149,7 @@ namespace calo {
   {
     double const fADCtoEl = fCalAreaConstants[plane];
     double const dQdx_e = dQdx / fADCtoEl; // Conversion from ADC/cm to e/cm
-    return dEdx_from_dQdx_e(clock_data, det_prop, dQdx_e, time, T0, det_prop.Efield());
+    return dEdx_from_dQdx_e(clock_data, det_prop, dQdx_e, time, T0, det_prop.PerPlaneEfield());
   }
 
   //------------------------------------------------------------------------------------//
@@ -195,7 +195,7 @@ namespace calo {
                                           double const time,
                                           double const T0) const
   {
-    return dEdx_from_dQdx_e(clock_data, det_prop, dQdx_e, time, T0, det_prop.Efield());
+    return dEdx_from_dQdx_e(clock_data, det_prop, dQdx_e, time, T0, det_prop.PerPlaneEfield());
   }
   double CalorimetryAlg::dEdx_from_dQdx_e(detinfo::DetectorClocksData const& clock_data,
                                           detinfo::DetectorPropertiesData const& det_prop,

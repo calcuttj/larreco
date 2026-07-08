@@ -247,7 +247,7 @@ namespace cluster {
         // get the scale factor to convert dTick/dWire to dX/dU. This is used
         // to make the kink and merging cuts
         float wirePitch = wireReadoutGeom->Plane(tpcid, wireReadoutGeom->View(channel)).WirePitch();
-        float tickToDist = det_prop.DriftVelocity(det_prop.Efield(), det_prop.Temperature());
+        float tickToDist = det_prop.DriftVelocity(det_prop.PerPlaneEfield(), det_prop.Temperature());
         tickToDist *= 1.e-3 * sampling_rate(clock_data); // 1e-3 is conversion of 1/us to 1/ns
         fScaleF = tickToDist / wirePitch;
         // convert Large Angle Cluster crawling cut to a slope cut

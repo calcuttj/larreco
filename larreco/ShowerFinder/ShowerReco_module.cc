@@ -241,7 +241,7 @@ namespace shwf {
                    .Plane({0, 0, 0})
                    .WirePitch(); // wire pitch in cm
     fTimeTick = sampling_rate(clockData) / 1000.;
-    fDriftVelocity = detProp.DriftVelocity(detProp.Efield(), detProp.Temperature());
+    fDriftVelocity = detProp.DriftVelocity(detProp.PerPlaneEfield(), detProp.Temperature());
     fWireTimetoCmCm = (fTimeTick * fDriftVelocity) / fWirePitch;
   }
 
@@ -473,7 +473,7 @@ namespace shwf {
       // close in time ) we try to get the Y and Z coordinates for the start of
       // the shower.
       double fTimeTick = sampling_rate(clockData) / 1000.;
-      double fDriftVelocity = detProp.DriftVelocity(detProp.Efield(), detProp.Temperature());
+      double fDriftVelocity = detProp.DriftVelocity(detProp.PerPlaneEfield(), detProp.Temperature());
       try {
         int chan1 = wireReadoutGeom.PlaneWireToChannel({0, 0, bp1, fWire_vertex[bp1]});
         int chan2 = wireReadoutGeom.PlaneWireToChannel({0, 0, bp2, fWire_vertex[bp2]});
@@ -502,12 +502,12 @@ namespace shwf {
         auto const wirevertex = plane.NearestWireID(pos).Wire;
 
         double drifttick =
-          (xyz_vertex_fit[0] / detProp.DriftVelocity(detProp.Efield(), detProp.Temperature())) *
+          (xyz_vertex_fit[0] / detProp.DriftVelocity(detProp.PerPlaneEfield(), detProp.Temperature())) *
           (1. / fTimeTick);
         fWire_vertex[fNPlanes - 1] = wirevertex; // wire coordinate of vertex for each plane
         fTime_vertex[fNPlanes - 1] =
           drifttick -
-          (pos.X() / detProp.DriftVelocity(detProp.Efield(), detProp.Temperature())) *
+          (pos.X() / detProp.DriftVelocity(detProp.PerPlaneEfield(), detProp.Temperature())) *
             (1. / fTimeTick) +
           trigger_offset(clockData);
       }

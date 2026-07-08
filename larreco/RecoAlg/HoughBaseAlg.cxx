@@ -302,7 +302,7 @@ size_t cluster::HoughBaseAlg::Transform(
   std::vector<double> xyScale(num_planes, 0.);
 
   /// \todo provide comment about where the 0.001 comes from
-  double driftVelFactor = 0.001 * detProp.DriftVelocity(detProp.Efield(), detProp.Temperature());
+  double driftVelFactor = 0.001 * detProp.DriftVelocity(detProp.PerPlaneEfield(), detProp.Temperature());
 
   for (size_t p = 0; p < xyScale.size(); ++p)
     xyScale[p] = driftVelFactor * sampling_rate(clockData) / wire_pitch[p];
@@ -1057,7 +1057,7 @@ size_t cluster::HoughBaseAlg::FastTransform(detinfo::DetectorClocksData const& c
   std::vector<double> xyScale(num_planes, 0.);
 
   /// \todo explain where the 0.001 comes from
-  double driftVelFactor = 0.001 * detProp.DriftVelocity(detProp.Efield(), detProp.Temperature());
+  double driftVelFactor = 0.001 * detProp.DriftVelocity(detProp.PerPlaneEfield(), detProp.Temperature());
 
   for (size_t p = 0; p < xyScale.size(); ++p)
     xyScale[p] = driftVelFactor * sampling_rate(clockData) / wire_pitch[p];
@@ -1233,7 +1233,7 @@ size_t cluster::HoughBaseAlg::FastTransform(detinfo::DetectorClocksData const& c
       // we have to go back to the first hit (in terms of lastHits[i]) of that channel to find the distance
       // between hits
       //std::cout << "New line" << std::endl;
-      double tickToDist = detProp.DriftVelocity(detProp.Efield(), detProp.Temperature());
+      double tickToDist = detProp.DriftVelocity(detProp.PerPlaneEfield(), detProp.Temperature());
       tickToDist *= 1.e-3 * sampling_rate(clockData); // 1e-3 is conversion of 1/us to 1/ns
       int missedHits = 0;
       int lastHitsChannel = 0; //lastHits.at(0);

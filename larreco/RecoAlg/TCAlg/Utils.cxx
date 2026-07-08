@@ -4441,7 +4441,7 @@ namespace tca {
     raw::ChannelID_t channel = tcc.wireReadoutGeom->PlaneWireToChannel(geo::WireID{plane_0, 0});
     tcc.wirePitch =
       tcc.wireReadoutGeom->Plane({0, 0, tcc.wireReadoutGeom->View(channel)}).WirePitch();
-    float tickToDist = detProp.DriftVelocity(detProp.Efield(), detProp.Temperature());
+    float tickToDist = detProp.DriftVelocity(detProp.PerPlaneEfield(), detProp.Temperature());
     tickToDist *= 1.e-3 * sampling_rate(clockData); // 1e-3 is conversion of 1/us to 1/ns
     tcc.unitsPerTick = tickToDist / tcc.wirePitch;
     for (unsigned short plane = 0; plane < nplanes; ++plane) {

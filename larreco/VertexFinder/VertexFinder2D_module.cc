@@ -127,7 +127,7 @@ namespace vertex {
     double presamplings = trigger_offset(clockData);
 
     double wire_pitch = wireReadoutGeom.Plane({0, 0, 0}).WirePitch(); //wire pitch in cm
-    double Efield_drift = detProp.Efield();     // Electric Field in the drift region in kV/cm
+    double Efield_drift = detProp.PerPlaneEfield();     // Electric Field in the drift region in kV/cm
     double Temperature = detProp.Temperature(); // LAr Temperature in K
 
     //drift velocity in the drift region (cm/us)
